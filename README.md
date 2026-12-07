@@ -14,7 +14,7 @@
 <br/>
 Many people edit the same pages at once. Every change travels over sockets we wrote ourselves.
 
-[**Quick start**](#-quick-start) · [**The problem**](#-the-problem-we-solve) · [**Architecture**](#-architecture) · [**Protocol**](#-the-protocol) · [**Features**](#-features) · [**Slides**](#-presentation) · [**Docs**](#-project-documents)
+[**Quick start**](#-quick-start) · [**Claude Code setup**](#-set-up-with-claude-code) · [**The problem**](#-the-problem-we-solve) · [**Architecture**](#-architecture) · [**Protocol**](#-the-protocol) · [**Features**](#-features) · [**Slides**](#-presentation) · [**Docs**](#-project-documents)
 
 </div>
 
@@ -208,6 +208,40 @@ java -cp out base.Server
 ```bash
 java -cp out base.BaseCli            # or: java -cp out base.BaseCli localhost 9091
 ```
+
+### 🤖 Set up with Claude Code
+
+Don't want to do it by hand? Install [Claude Code](https://claude.com/claude-code), open a terminal in an empty folder, run `claude`, and paste this prompt:
+
+````text
+Set up and run the BASE project from https://github.com/kushal-byte/CN-base on this machine.
+It is a Java 21 client–server app (HTTP + WebSocket on port 8080, raw TCP on port 9091) with no dependencies.
+
+1. Check `java -version` and `javac -version`. If the JDK is missing or older than 21, tell me
+   and suggest the install command for my OS (winget / brew / apt), but ask before installing anything.
+2. Clone the repo and cd into it.
+3. Compile: `javac -d out src/base/*.java` (or `./run.sh` on macOS/Linux, which compiles and starts).
+4. Start the server in the background: `java -cp out base.Server`.
+   If port 8080 or 9091 is taken, use the PORT / TCP_PORT environment variables to pick free ones.
+5. Verify it works: confirm http://localhost:8080 returns HTTP 200 and that port 9091 accepts a TCP connection.
+6. Optional AI: ask me whether I have an OpenRouter API key. If I do, have me put it in a `.env` file
+   as OPENROUTER_API_KEY=... myself. Never print the key, and never commit `.env`
+   (it is already in .gitignore). Without a key the app still works; AI falls back to simple extracts.
+7. When it's running, tell me:
+   - the URL to open, and to create an account on the sign-in screen
+   - how to see real-time sync: open the same book in two browser windows and type in one
+   - how to try the terminal client: `java -cp out base.BaseCli localhost 9091`
+   - where the slides (docs/BASE_Socket_Programming.pptx), speaking script (docs/PPT_SCRIPT.md)
+     and report (CLIent_server_Activity_Report.pdf) are
+8. Optional demo content: if Node.js is installed, offer to run
+   `node docs/cn-book/build.js 9091 <email> <password>` with an account I choose. It builds the
+   "CN Project · Socket Programming" demo book and prints an invite code.
+
+If any step fails, show me the error, explain the cause in one or two sentences, and fix it before moving on.
+````
+
+> [!TIP]
+> After setup you can keep using Claude Code inside the repo. For example, *"explain how Server.java does the WebSocket handshake"*, *"add a new message type to Hub.java"* or *"walk me through the slide script before my viva"*.
 
 ### ⚙️ Configuration
 
