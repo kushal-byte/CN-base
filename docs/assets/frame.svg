@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-label="WebSocket frame layout: FIN and opcode, mask bit and payload length, extended length, masking key, then the JSON payload. The length field tells the reader where each message ends.">
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+    .f { opacity: 0; animation: in 8s infinite; }
+    .f1 { animation-delay: .2s } .f2 { animation-delay: .7s } .f3 { animation-delay: 1.2s } .f4 { animation-delay: 1.7s } .f5 { animation-delay: 2.2s }
+    @keyframes in { 0% { opacity: 0; transform: translateY(10px) } 4%, 90% { opacity: 1; transform: none } 96%, 100% { opacity: 0 } }
+    .scan { animation: scan 8s infinite; }
+    @keyframes scan { 0%, 32% { transform: translateX(0); opacity: 0 } 34% { opacity: 1 } 70% { transform: translateX(1080px); opacity: 1 } 72%, 100% { opacity: 0; transform: translateX(1080px) } }
+  </style>
+  <rect width="1200" height="210" rx="20" fill="#FAF8F4" stroke="#E3E0D8"/>
+  <text x="40" y="44" font-size="13" font-weight="700" letter-spacing="2" fill="#5B5F63">ONE WEBSOCKET FRAME (CLIENT → SERVER)</text>
+  <g font-size="15" font-weight="700">
+    <g class="f f1"><rect x="40" y="64" width="150" height="70" rx="10" fill="#F3F1EC"/><text x="58" y="96" fill="#16181A">FIN · opcode</text><text x="58" y="118" font-size="12" font-weight="400" fill="#5B5F63">1 byte · 0x1 text</text></g>
+    <g class="f f2"><rect x="200" y="64" width="170" height="70" rx="10" fill="#FBEEDC"/><text x="218" y="96" fill="#B8741F">MASK · len</text><text x="218" y="118" font-size="12" font-weight="400" fill="#8A5A17">1 byte · 0–125 / 126 / 127</text></g>
+    <g class="f f3"><rect x="380" y="64" width="190" height="70" rx="10" fill="#FBEEDC"/><text x="398" y="96" fill="#B8741F">extended length</text><text x="398" y="118" font-size="12" font-weight="400" fill="#8A5A17">0, 2 or 8 bytes · ≤ 16 MB</text></g>
+    <g class="f f4"><rect x="580" y="64" width="160" height="70" rx="10" fill="#F3F1EC"/><text x="598" y="96" fill="#16181A">masking key</text><text x="598" y="118" font-size="12" font-weight="400" fill="#5B5F63">4 bytes · XOR unmask</text></g>
+    <g class="f f5"><rect x="750" y="64" width="410" height="70" rx="10" fill="#E4EFEA"/><text x="768" y="96" fill="#12352C">payload</text><text x="768" y="118" font-size="13" font-weight="400" fill="#1F6F5C" class="mono">{"t":"block.set","bid":"b2","text":"…"}</text></g>
+  </g>
+  <rect x="40" y="62" width="4" height="74" rx="2" fill="#1F6F5C" class="scan"/>
+  <text x="40" y="172" font-size="15" fill="#16181A"><tspan font-weight="700">Why it matters:</tspan> TCP is a byte stream. The length field tells the reader exactly where each message ends.</text>
+  <text x="40" y="194" font-size="14" fill="#5B5F63">On raw TCP (:9091) the newline character does the same job: one JSON object per line.</text>
+</svg>

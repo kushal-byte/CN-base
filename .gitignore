@@ -1,0 +1,6 @@
+.env
+out/
+data/
+*.class
+docs/*.template-backup.docx
+~$*

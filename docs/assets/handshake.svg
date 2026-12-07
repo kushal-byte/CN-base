@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Sequence: Client A sends an HTTP upgrade, the server answers 101 Switching Protocols, A logs in with id k3 and gets welcome with re k3, A sends block.set and the server pushes block.upd to Client B, then the server pings both every 20 seconds.">
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 15px; }
+    .m { opacity: 0; animation: show 14s infinite; }
+    .m line { stroke-dasharray: 360; stroke-dashoffset: 360; animation: draw 14s infinite; animation-delay: inherit; }
+    @keyframes show { 0% { opacity: 0 } 2% { opacity: 1 } 92% { opacity: 1 } 97%,100% { opacity: 0 } }
+    @keyframes draw { 0% { stroke-dashoffset: 360 } 5% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0 } }
+    .s1 { animation-delay: .3s } .s2 { animation-delay: 1.6s } .s3 { animation-delay: 2.9s } .s4 { animation-delay: 4.2s }
+    .s5 { animation-delay: 5.5s } .s6 { animation-delay: 6.8s } .s7 { animation-delay: 8.1s }
+    .note { opacity: 0; animation: show 14s infinite; }
+  </style>
+  <defs>
+    <marker id="ht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F6F5C"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B8741F"/></marker>
+    <marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8A8F94"/></marker>
+  </defs>
+
+  <rect width="1200" height="520" rx="20" fill="#FAF8F4" stroke="#E3E0D8"/>
+  <!-- lifelines -->
+  <g stroke="#C9C5BB" stroke-dasharray="4 6" stroke-width="1.5"><line x1="150" y1="92" x2="150" y2="490"/><line x1="530" y1="92" x2="530" y2="490"/><line x1="910" y1="92" x2="910" y2="490"/></g>
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="70" y="40" width="160" height="50" rx="25" fill="#E4EFEA"/><text x="150" y="71" fill="#12352C">Client A</text>
+    <rect x="450" y="40" width="160" height="50" rx="25" fill="#12352C"/><text x="530" y="71" fill="#fff">Server</text>
+    <rect x="830" y="40" width="160" height="50" rx="25" fill="#E4EFEA"/><text x="910" y="71" fill="#12352C">Client B</text>
+  </g>
+
+  <g class="m s1"><line x1="150" y1="142" x2="526" y2="142" stroke="#1F6F5C" stroke-width="2.5" marker-end="url(#ht)"/><text x="340" y="130" text-anchor="middle" class="mono" fill="#16181A">GET /ws · Upgrade: websocket · Sec-WebSocket-Key</text></g>
+  <g class="m s2"><line x1="530" y1="192" x2="154" y2="192" stroke="#1F6F5C" stroke-width="2.5" marker-end="url(#ht)"/><text x="340" y="180" text-anchor="middle" class="mono" fill="#16181A">101 Switching Protocols · Accept = Base64(SHA-1(key+GUID))</text></g>
+  <g class="m s3"><line x1="150" y1="250" x2="526" y2="250" stroke="#1F6F5C" stroke-width="2.5" marker-end="url(#ht)"/><text x="340" y="238" text-anchor="middle" class="mono" fill="#16181A">{"t":"auth.login","id":"k3",…}</text></g>
+  <g class="m s4"><line x1="530" y1="300" x2="154" y2="300" stroke="#1F6F5C" stroke-width="2.5" marker-end="url(#ht)"/><text x="340" y="288" text-anchor="middle" class="mono" fill="#16181A">{"t":"welcome","re":"k3",…}</text></g>
+  <g class="m s5"><line x1="150" y1="358" x2="526" y2="358" stroke="#1F6F5C" stroke-width="2.5" marker-end="url(#ht)"/><text x="340" y="346" text-anchor="middle" class="mono" fill="#16181A">{"t":"block.set","bid":"b2",…}</text></g>
+  <g class="m s6"><line x1="530" y1="408" x2="906" y2="408" stroke="#B8741F" stroke-width="2.5" marker-end="url(#ha)"/><text x="720" y="396" text-anchor="middle" class="mono" fill="#B8741F">{"t":"block.upd","bid":"b2",…}</text>
+    <rect x="642" y="418" width="156" height="24" rx="12" fill="#FBEEDC"/><text x="720" y="435" text-anchor="middle" font-size="12" font-weight="700" fill="#B8741F">pushed — no polling</text></g>
+  <g class="m s7"><line x1="530" y1="470" x2="154" y2="470" stroke="#8A8F94" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#hm)"/><line x1="530" y1="470" x2="906" y2="470" stroke="#8A8F94" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#hm)"/><text x="530" y="460" text-anchor="middle" class="mono" fill="#5B5F63">ping every 20 s → dead sockets closed</text></g>
+
+  <!-- side notes -->
+  <g font-size="13">
+    <g class="note s2"><rect x="960" y="150" width="210" height="56" rx="10" fill="#fff" stroke="#E3E0D8"/><text x="975" y="173" font-weight="700" fill="#16181A">Same TCP socket</text><text x="975" y="193" fill="#5B5F63">now carries WebSocket frames</text></g>
+    <g class="note s4"><rect x="960" y="258" width="210" height="56" rx="10" fill="#fff" stroke="#E3E0D8"/><text x="975" y="281" font-weight="700" fill="#16181A">id → re</text><text x="975" y="301" fill="#5B5F63">request/response over async</text></g>
+  </g>
+</svg>

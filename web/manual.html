@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The BASE user manual: writing pages, decks, diagrams, AI answers, sources, teams, export, and running BASE in production.">
+<title>User manual · BASE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f6f5c'/%3E%3Cpath d='M9 9.5h6.5a3 3 0 0 1 3 3V23a2.5 2.5 0 0 0-2.5-2.5H9z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.5 12.5a3 3 0 0 1 3-3H23v11h-2.5a2 2 0 0 0-2 2' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.theme||"auto";document.documentElement.dataset.theme=t==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):t}catch(e){}</script>
+<style>
+ body{height:auto;overflow:auto}
+ .mwrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:56px;padding:0 32px}
+ .mtop{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+ .mtop .in{max-width:1180px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:12px}
+ .mtop .in a.btn{text-decoration:none}
+ .toc{position:sticky;top:56px;align-self:start;max-height:calc(100dvh - 56px);overflow:auto;padding:36px 0 40px}
+ .toc b{display:block;font-variant:all-small-caps;letter-spacing:.04em;color:var(--faint);font-size:13px;margin:0 0 8px 10px}
+ .toc a{display:block;padding:5px 10px;border-radius:var(--r-xs);color:var(--mut);text-decoration:none;font-size:13.5px;transition:background var(--t),color var(--t)}
+ .toc a:hover{background:var(--bg2);color:var(--fg)}
+ .toc a.on{color:var(--fg);background:var(--bg2);box-shadow:inset 2px 0 0 var(--acc)}
+ .toc .grp{margin-top:14px}
+ article.man{padding:56px 0 30vh;max-width:720px;font-size:15.5px;line-height:1.72}
+ .man .kicker{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.02em;margin:0 0 8px}
+ .man h1{font:400 clamp(44px,5vw,64px)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+ .man .lede{font-size:18px;color:var(--mut);max-width:58ch;margin:0 0 30px;text-wrap:pretty}
+ .man section{scroll-margin-top:76px;padding-top:30px;margin-top:30px;border-top:1px solid var(--line)}
+ .man h2{font:400 36px/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
+ .man h2 .n{font:500 13px var(--mono);color:var(--faint);display:block;margin-bottom:8px;letter-spacing:0}
+ .man h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:28px 0 6px;scroll-margin-top:76px}
+ .man p,.man li{text-wrap:pretty}.man p{margin:0 0 14px}
+ .man ul,.man ol{padding-left:22px;margin:0 0 16px}.man li{margin:4px 0}.man li::marker{color:var(--faint)}
+ .man code{font:500 .86em var(--mono);background:var(--bg2);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+ .man pre{font:13px/1.6 var(--mono);background:var(--bg2);border:1px solid var(--line);padding:14px 16px;border-radius:var(--r);overflow:auto;margin:0 0 18px}
+ .man pre code{background:none;border:0;padding:0;font-size:inherit}
+ .man table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:14px}
+ .man th{text-align:left;font-weight:600;color:var(--mut);font-size:12.5px;padding:8px 12px 8px 0;border-bottom:1px solid var(--line2)}
+ .man td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+ .man td:first-child{white-space:nowrap}
+ .man .yes{color:var(--ok);font-weight:600}.man .no{color:var(--faint)}
+ .note{background:var(--acc2);border-radius:var(--r);padding:14px 18px;margin:0 0 18px;font-size:14.5px}
+ .note b:first-child{display:block;margin-bottom:2px}
+ .warn{background:var(--danger2);color:var(--fg)}
+ .steps{counter-reset:s;list-style:none;padding:0}
+ .steps li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 12px}
+ .steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;font:600 12.5px var(--mono);color:var(--acc)}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:14px}
+ .card b{display:block;margin-bottom:2px}
+ kbd{font-size:11.5px}
+ .foot{color:var(--faint);font-size:13px;margin-top:60px}
+ @media(max-width:900px){.mtop .crumb,.mtop .pr{display:none}.man table{display:block;overflow-x:auto}.man td code{word-break:break-all}.mwrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px}.toc{display:none}.mtop .in{padding:0 20px}.grid2{grid-template-columns:1fr}article.man{padding-top:32px}.man td:first-child{white-space:normal}}
+ @media print{.mtop,.toc{display:none}.mwrap{display:block}.man section{break-inside:avoid-page}}
+</style>
+</head><body>
+<header class="mtop"><div class="in">
+ <a href="/" class="logo" style="text-decoration:none"><span class="mk"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h6z"/></svg></span>BASE</a>
+ <span class="crumb" style="color:var(--mut);font-weight:500">/ User manual</span>
+ <span class="grow"></span>
+ <button class="btn ghost pr" onclick="print()">Print / PDF</button>
+ <a class="btn pri" href="/">Open BASE</a>
+</div></header>
+
+<div class="mwrap">
+<nav class="toc" aria-label="Contents">
+ <b>Using BASE</b>
+ <a href="#start">1. Getting started</a>
+ <a href="#tour">2. A tour of the workspace</a>
+ <a href="#write">3. Writing pages</a>
+ <a href="#visuals">4. Diagrams, visuals, animations</a>
+ <a href="#files">5. Images and files</a>
+ <a href="#decks">6. Decks and presenting</a>
+ <a href="#ai">7. Working with AI</a>
+ <a href="#sources">8. Sources</a>
+ <a href="#github">9. GitHub pins</a>
+ <a href="#team">10. Teams and roles</a>
+ <a href="#export">11. Export and sharing</a>
+ <a href="#themes">12. Themes</a>
+ <div class="grp"><b>Reference</b></div>
+ <a href="#commands">13. Commands</a>
+ <a href="#keys">14. Keyboard shortcuts</a>
+ <a href="#account">15. Account and security</a>
+ <a href="#trouble">16. Troubleshooting</a>
+ <a href="#limits">17. Known limits</a>
+ <div class="grp"><b>Administrators</b></div>
+ <a href="#admin">18. Running BASE in production</a>
+</nav>
+
+<article class="man" id="top">
+<p class="kicker">User manual · version 2</p>
+<h1>Everything your team needs to know about BASE.</h1>
+<p class="lede">BASE is a shared team book. You write pages and slide decks, draw diagrams, drop in files, and ask questions across everything your team has collected. Everyone in a book sees changes as they happen.</p>
+
+<div class="grid2">
+ <div class="card"><b>New here?</b>Read sections 1 to 3. They take about five minutes and cover everything you need for day-to-day writing.</div>
+ <div class="card"><b>Setting up a server?</b>Go straight to <a href="#admin">section 18</a> for requirements, configuration and a go-live checklist.</div>
+</div>
+
+<!-- 1 -->
+<section id="start"><h2><span class="n">01</span>Getting started</h2>
+<h3>Create your account</h3>
+<ol class="steps">
+ <li>Open BASE in your browser. Your administrator gives you the address, for example <code>https://base.yourcompany.com</code>.</li>
+ <li>Choose <b>Create account</b>, then enter your name, work email and a password of at least 8 characters.</li>
+ <li>Select <b>Create account</b>. You are signed in straight away and stay signed in on this browser for 30 days.</li>
+</ol>
+<p>If your company uses Clerk single sign-on, a <b>Continue with Clerk</b> button appears under the form. Use it instead of a password.</p>
+
+<h3>Your first book</h3>
+<p>A <b>book</b> is a shared space for one team or project. It holds pages, decks, sources and members. The first time you sign in, BASE asks you to name your first book, and you become its <b>owner</b>. Every new book starts with a short <i>Welcome to BASE</i> page you can read and then delete.</p>
+
+<h3>Join a teammate's book</h3>
+<ol class="steps">
+ <li>Ask a member of the book for its <b>invite code</b>, six letters and numbers found under <b>Ask AI → Team</b>.</li>
+ <li>Click the book name at the top left, then choose <b>Join with code…</b>.</li>
+ <li>Enter the code. You join as an <b>editor</b>. The owner can change your role later.</li>
+</ol>
+<p>You can belong to any number of books. Switch between them with the book name at the top left.</p>
+</section>
+
+<!-- 2 -->
+<section id="tour"><h2><span class="n">02</span>A tour of the workspace</h2>
+<table>
+ <tr><th>Area</th><th>What it does</th></tr>
+ <tr><td><b>Sidebar</b> (left)</td><td>Search, the list of pages in this book, and <b>New page</b>. Hover a page and click <b>⋯</b> to present, export, switch between page and deck view, or delete it.</td></tr>
+ <tr><td><b>Top bar</b></td><td>The book switcher, a connection dot (green means live, red means reconnecting), avatars of people in the book right now, the theme button, <b>Present</b>, <b>Export</b>, <b>Ask AI</b>, and your account menu.</td></tr>
+ <tr><td><b>Page</b> (centre)</td><td>The document you are editing. Click the icon above the title to change it, and click the title to rename the page.</td></tr>
+ <tr><td><b>Ask AI panel</b> (right)</td><td>Three tabs: <b>Ask</b> (questions with cited answers), <b>Sources</b> (material the AI can read) and <b>Team</b> (invite code and members).</td></tr>
+</table>
+<p>On a phone or narrow window, the sidebar and the Ask AI panel slide in over the page. Open the sidebar with the <b>☰</b> button and close either panel by tapping outside it.</p>
+<div class="note"><b>Live presence</b>When a teammate is working on a block, it shows a coloured bar on its left edge with their name. In decks, small dots on the slide thumbnails show who is on which slide.</div>
+</section>
+
+<!-- 3 -->
+<section id="write"><h2><span class="n">03</span>Writing pages</h2>
+<p>A page is a vertical list of <b>blocks</b>: paragraphs, headings, lists, tasks, code, diagrams and so on. Your changes save automatically as you type and reach everyone else within a fraction of a second. There is no save button.</p>
+
+<h3>Create a page</h3>
+<p>Click <b>New page</b> in the sidebar and pick a starting point:</p>
+<ul>
+ <li><b>Blank page</b></li>
+ <li><b>Project brief</b>: goal, scope, plan diagram and tasks</li>
+ <li><b>Architecture doc</b>: overview, component diagram, decisions and risks</li>
+ <li><b>Socket protocol spec</b>: a handshake diagram, message format and a live animation</li>
+ <li><b>Meeting notes</b>: attendees, agenda, decisions and action items</li>
+ <li><b>✦ Write with AI…</b>: describe the page and the AI drafts it from your sources (see <a href="#ai">section 7</a>)</li>
+</ul>
+<p>You can also drag a Markdown file (<code>.md</code>) onto the page. BASE turns it into a new page.</p>
+
+<h3>Add and change blocks</h3>
+<ul>
+ <li>Press <kbd>Enter</kbd> at the end of a block to start a new paragraph.</li>
+ <li>Type <kbd>/</kbd> in an <b>empty</b> block to choose a block type.</li>
+ <li>Hover a block and click <b>＋</b> in the left margin to insert a block below it.</li>
+ <li>Use the <b>Add</b> bar at the bottom of every page for one-click access to the common types.</li>
+ <li>Press <kbd>Backspace</kbd> in an empty block to turn it back into text, then again to delete it.</li>
+</ul>
+<p>Click <b>⋮⋮</b> in a block's left margin for more options: <b>Turn into…</b>, <b>Move up</b>, <b>Move down</b>, <b>Duplicate</b>, <b>Delete</b>, and the AI actions described in section 7.</p>
+
+<h3>Block types</h3>
+<table>
+ <tr><th>Block</th><th>Use it for</th></tr>
+ <tr><td>Text, Heading 1, Heading 2</td><td>Body copy and structure. Headings also become slide breaks when you present a page.</td></tr>
+ <tr><td>Bulleted list</td><td>One item per line. Press <kbd>Enter</kbd> on an empty line to leave the list.</td></tr>
+ <tr><td>Tasks</td><td>Checklists. <kbd>Enter</kbd> adds a task, ticking a box strikes it through for everyone.</td></tr>
+ <tr><td>Quote, Callout</td><td>Pull quotes, and highlighted notes or warnings.</td></tr>
+ <tr><td>Code</td><td>Monospaced code with a language label and a copy button. <kbd>Tab</kbd> indents.</td></tr>
+ <tr><td>Diagram, HTML visual, Animation</td><td>Pictures made from text or from a prompt. See <a href="#visuals">section 4</a>.</td></tr>
+ <tr><td>Image, File / upload</td><td>Pictures and attachments. See <a href="#files">section 5</a>.</td></tr>
+ <tr><td>Link card</td><td>A web address with an <b>Open ↗</b> link.</td></tr>
+ <tr><td>GitHub ref</td><td>A live snapshot of code or commits. See <a href="#github">section 9</a>.</td></tr>
+ <tr><td>Divider</td><td>A horizontal rule. In decks, a divider separates slides.</td></tr>
+</table>
+
+<h3>Inline formatting</h3>
+<p>Text blocks understand a small amount of Markdown. It renders when you click away from the block.</p>
+<table>
+ <tr><th>Type</th><th>Result</th></tr>
+ <tr><td><code>**bold**</code></td><td><b>bold</b></td></tr>
+ <tr><td><code>*italic*</code></td><td><i>italic</i></td></tr>
+ <tr><td><code>`code`</code></td><td><code>code</code></td></tr>
+ <tr><td><code>[label](https://…)</code></td><td>a link. Bare <code>https://</code> addresses also become links.</td></tr>
+</table>
+</section>
+
+<!-- 4 -->
+<section id="visuals"><h2><span class="n">04</span>Diagrams, visuals and animations</h2>
+<p>These three blocks share the same header. <b>Code</b> shows the source, <b>View</b> shows the result, and <b>Split</b> shows both side by side. Below the header is a <b>✦ prompt bar</b>:</p>
+<ul>
+ <li><b>Generate</b> creates the block from a description, for example <i>"user logs in, server checks the token, then loads the dashboard"</i>.</li>
+ <li><b>Modify</b> changes what is already there, for example <i>"add a cache between API and DB"</i> or <i>"make it dark"</i>.</li>
+ <li><b>New</b> ignores the current content and starts over from your prompt.</li>
+</ul>
+<p>Press <kbd>Enter</kbd> in the prompt bar to Modify, or <kbd>Shift</kbd>+<kbd>Enter</kbd> to start New. The result appears for everyone in the book.</p>
+
+<h3>Diagram syntax</h3>
+<p>Diagrams are plain text, one connection per line:</p>
+<pre><code>Client -> API -> Service: calls
+Service -> DB[Database]
+Service -> Queue(Jobs): async
+Check{Valid?} -> Done
+direction: TB</code></pre>
+<ul>
+ <li><code>A -> B</code> draws an arrow. Chain as many as you like on one line.</li>
+ <li><code>: label</code> at the end of a line labels the last arrow.</li>
+ <li><code>Name[Label]</code> is a box, <code>Name(Label)</code> a rounded pill, <code>Name{Label}</code> a decision diamond.</li>
+ <li><code>direction: TB</code> lays the diagram out top to bottom instead of left to right.</li>
+ <li>Lines starting with <code>#</code> or <code>//</code> are comments.</li>
+</ul>
+
+<h3>HTML visuals and animations</h3>
+<p>HTML visuals are cards, charts, tables and small interactive widgets. Animations show things moving, such as packets flowing between a client and a server, request queues or retries. Both run in a sealed sandbox, so they cannot read your book or your account.</p>
+<p>Flow-style animations are stored as a readable scene description that you can edit in Code view. The Animation block also has a <b>Presets…</b> menu with ready-made examples and a <b>↻</b> replay button.</p>
+<div class="note"><b>When something breaks</b>If a visual hits an error, a red bar shows the message with a <b>✦ Fix with AI</b> button. Right after an AI change, BASE tries one automatic fix by itself.</div>
+</section>
+
+<!-- 5 -->
+<section id="files"><h2><span class="n">05</span>Images and files</h2>
+<ul>
+ <li><b>Images</b>: paste an image from the clipboard into a text block, drop it onto the page, or use an Image block. Large images are resized so pages stay fast.</li>
+ <li><b>Files</b>: drop any file onto the page, use <b>Upload</b> in the Add bar, or run <code>/upload</code>. The limit is <b>25 MB per file</b>.</li>
+</ul>
+<p>PDFs, video, audio and images preview inside the page. Other file types show a card with <b>Open</b> and <b>Download</b>. Text and code files you upload are also added to the book's sources automatically, so the AI can answer questions about them.</p>
+</section>
+
+<!-- 6 -->
+<section id="decks"><h2><span class="n">06</span>Decks and presenting</h2>
+<p>A <b>deck</b> is a page shown as slides. Several people can edit the same deck at once, and the slide strip on the left shows who is on which slide.</p>
+<h3>Make a deck</h3>
+<ul>
+ <li><code>/deck Quarterly review</code> creates an empty deck.</li>
+ <li><code>/slides onboarding for new engineers</code> has the AI build a full deck on a topic.</li>
+ <li><code>/slides</code> with no topic turns the page you are on into a deck.</li>
+ <li>Or open any page's <b>⋯</b> menu in the sidebar and choose <b>View as deck</b>.</li>
+</ul>
+<h3>Edit slides</h3>
+<p>The bar above the slide has <b>＋ Slide</b>, <b>✦ AI slide</b> (adds one slide on a topic you name), duplicate, move up and down, delete, and <b>▶ From here</b>. Click a thumbnail to jump to that slide.</p>
+<h3>Present</h3>
+<p>Click <b>Present</b> in the top bar. Normal pages are split into slides at each heading and divider. Decks present slide by slide.</p>
+<table>
+ <tr><th>Key</th><th>Action</th></tr>
+ <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Page Down</kbd></td><td>Next slide</td></tr>
+ <tr><td><kbd>←</kbd> <kbd>Backspace</kbd> <kbd>Page Up</kbd></td><td>Previous slide</td></tr>
+ <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+ <tr><td><kbd>Esc</kbd></td><td>Stop presenting</td></tr>
+</table>
+<p>On touch screens, swipe left or right to change slides.</p>
+</section>
+
+<!-- 7 -->
+<section id="ai"><h2><span class="n">07</span>Working with AI</h2>
+<p>The AI only works from what is in your book: its pages and its <a href="#sources">sources</a>. It is told never to invent facts, and answers list the passages they used.</p>
+<h3>Ask questions</h3>
+<p>Click <b>Ask AI</b>, type a question and press <kbd>Enter</kbd>. Answers show numbered references like <code>[1]</code>. Expand a reference below the answer to read the exact passage. If a passage comes from a GitHub source, <b>📌 Pin to page</b> adds those lines to the current page.</p>
+<h3>Write a whole page</h3>
+<p>Type a description in the Ask box and click <b>✦ Write page</b>, or run <code>/write release checklist for the mobile app</code>. The new page opens when it is ready.</p>
+<h3>AI on a single block</h3>
+<p>From a block's <b>⋮⋮</b> menu:</p>
+<ul>
+ <li><b>Improve writing</b> rewrites the text more clearly.</li>
+ <li><b>Make diagram</b> and <b>Make visual</b> turn the block, or the page, into a picture.</li>
+ <li><b>Summarize page</b> adds a summary callout.</li>
+ <li><b>Explain code</b> (code blocks only) explains what the code does.</li>
+</ul>
+<div class="note"><b>No AI key configured?</b>BASE still works. Questions get extractive answers (the best-matching passages), and generated pages, decks and visuals are simple drafts built from your words. You will see <i>"Made offline from your words"</i> when this happens. Ask your administrator to set up the AI key described in <a href="#admin">section 18</a>.</div>
+</section>
+
+<!-- 8 -->
+<section id="sources"><h2><span class="n">08</span>Sources</h2>
+<p>Sources are extra material the AI can search in addition to your pages. Add them under <b>Ask AI → Sources</b>.</p>
+<table>
+ <tr><th>Kind</th><th>How to add it</th></tr>
+ <tr><td>Files / notes</td><td>Choose text or code files (Markdown, JSON, CSV, Java, Python, JS/TS, SQL and more), or paste a note with a title.</td></tr>
+ <tr><td>Web link</td><td>Paste a URL. BASE fetches the page and indexes its text.</td></tr>
+ <tr><td>GitHub repo</td><td><code>owner/repo</code> or a GitHub URL, optionally a branch and a folder. Tick <i>include commit log</i> to ask "what changed?". Public repos need no token.</td></tr>
+ <tr><td>Local folder</td><td>A folder on the machine that runs BASE. Book owners only, and your administrator can turn it off.</td></tr>
+ <tr><td>Composio app</td><td>Pull data from apps connected in your company's Composio account, such as GitHub issues, Notion, Google Drive, Slack or Gmail. Pick a preset or enter a tool slug and its arguments.</td></tr>
+</table>
+<p>Click <b>↻</b> on a source to re-sync it and <b>🗑</b> to remove it. Each entry shows how many files and kilobytes were indexed.</p>
+<div class="note warn"><b>Office files and PDFs</b>Word, PowerPoint and PDF files can be uploaded and previewed on a page, but their contents are not indexed for AI search yet. Paste the important text into a note source instead.</div>
+</section>
+
+<!-- 9 -->
+<section id="github"><h2><span class="n">09</span>GitHub pins</h2>
+<p>Pin exact code or commits into a page. Pins show line numbers, diffs and how long ago they were fetched. Click <b>↻</b> on a pin to refresh it.</p>
+<table>
+ <tr><th>Command</th><th>Pins</th></tr>
+ <tr><td><code>/file owner/repo path/to/File.java#L10-L40</code></td><td>Lines 10 to 40 of a file. A GitHub file URL works too.</td></tr>
+ <tr><td><code>/commit owner/repo@abc1234</code></td><td>One commit with its message, files and diff.</td></tr>
+ <tr><td><code>/commits owner/repo src/net</code></td><td>Recent commits, optionally only those touching one path.</td></tr>
+</table>
+<p>For private repositories, run <code>/ghtoken &lt;token&gt;</code> once. The token is kept only in this browser and is not saved on the server.</p>
+</section>
+
+<!-- 10 -->
+<section id="team"><h2><span class="n">10</span>Teams and roles</h2>
+<p>Open <b>Ask AI → Team</b> to see the invite code (click it to copy) and the member list. A dot next to a name means that person is online.</p>
+<table>
+ <tr><th>Can they…</th><th>Owner</th><th>Editor</th><th>Viewer</th></tr>
+ <tr><td>Read pages, search, ask the AI</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+ <tr><td>Present and export</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+ <tr><td>Create, edit and delete pages and blocks</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+ <tr><td>Use AI to write or change content</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+ <tr><td>Add or remove sources</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+ <tr><td>Index a local server folder</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+ <tr><td>Change members' roles</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+</table>
+<p>Everyone who joins with the invite code starts as an editor. The owner can switch anyone except themselves between editor and viewer from the Team tab. Treat the invite code like a key: anyone who has it can join the book.</p>
+</section>
+
+<!-- 11 -->
+<section id="export"><h2><span class="n">11</span>Export and sharing</h2>
+<p>Everyone, viewers included, can export the open page from <b>Export</b> in the top bar, from a page's <b>⋯</b> menu, or with <code>/export</code>.</p>
+<table>
+ <tr><th>Format</th><th>Notes</th></tr>
+ <tr><td><b>PDF</b></td><td>Opens the print dialog. Choose <i>Save as PDF</i>. Decks print one slide per landscape page.</td></tr>
+ <tr><td><b>PowerPoint (.pptx)</b></td><td>Built in your browser. Diagrams and static visuals become images. Scripted animations become a note on the slide.</td></tr>
+ <tr><td><b>Standalone HTML</b></td><td>One self-contained file you can email or host anywhere.</td></tr>
+ <tr><td><b>Markdown</b></td><td>For wikis, Git repos and other editors. Diagrams and visuals stay as fenced code blocks.</td></tr>
+</table>
+</section>
+
+<!-- 12 -->
+<section id="themes"><h2><span class="n">12</span>Themes</h2>
+<p>Click the half-circle button in the top bar, or run <code>/theme name</code>. Your choice is remembered on this device.</p>
+<p><b>Auto</b> follows your system's light or dark setting. The other options are <b>Light</b>, <b>Dark</b>, <b>Midnight</b> (deep blue), <b>Ink</b> (near-black, good for OLED screens), <b>Forest</b>, <b>Rose</b> and <b>Sunset</b>.</p>
+</section>
+
+<!-- 13 -->
+<section id="commands"><h2><span class="n">13</span>Commands</h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on Mac), or click the search box, to open the command palette. Type to jump to a page, or type <kbd>/</kbd> to list commands. Typing plain text also offers <i>Ask</i>, <i>Write page</i> and <i>Make slides</i> for what you typed.</p>
+<table>
+ <tr><th>Command</th><th>What it does</th></tr>
+ <tr><td><code>/write &lt;topic&gt;</code></td><td>AI writes a new page from your sources</td></tr>
+ <tr><td><code>/slides [topic]</code></td><td>AI builds a deck. No topic means "from this page".</td></tr>
+ <tr><td><code>/deck [title]</code></td><td>New empty deck</td></tr>
+ <tr><td><code>/slide &lt;topic&gt;</code></td><td>AI adds one slide after the current one</td></tr>
+ <tr><td><code>/new [title]</code></td><td>New blank page</td></tr>
+ <tr><td><code>/ask &lt;question&gt;</code></td><td>Ask your book and sources</td></tr>
+ <tr><td><code>/summarize</code></td><td>Add an AI summary callout to this page</td></tr>
+ <tr><td><code>/diagram</code> · <code>/visual</code></td><td>AI diagram or visual from the focused block or the page</td></tr>
+ <tr><td><code>/improve</code></td><td>AI rewrites the focused block</td></tr>
+ <tr><td><code>/file</code> · <code>/commit</code> · <code>/commits</code></td><td>Pin GitHub code or commits (see section 9)</td></tr>
+ <tr><td><code>/github &lt;owner/repo&gt; [folder]</code></td><td>Index a repo and its commit log as a source</td></tr>
+ <tr><td><code>/ghtoken &lt;token&gt;</code></td><td>Save a GitHub token in this browser</td></tr>
+ <tr><td><code>/source &lt;url&gt;</code></td><td>Index a web page as a source</td></tr>
+ <tr><td><code>/upload</code></td><td>Upload a file to this page</td></tr>
+ <tr><td><code>/present</code></td><td>Present this page or deck</td></tr>
+ <tr><td><code>/export [pdf|pptx|html|md]</code> · <code>/pdf</code> · <code>/pptx</code></td><td>Export this page</td></tr>
+ <tr><td><code>/theme &lt;name&gt;</code></td><td>Change the theme</td></tr>
+ <tr><td><code>/invite</code></td><td>Show the invite code</td></tr>
+ <tr><td><code>/manual</code></td><td>Open this manual</td></tr>
+ <tr><td><code>/logout</code> · <code>/help</code></td><td>Sign out · list all commands</td></tr>
+</table>
+</section>
+
+<!-- 14 -->
+<section id="keys"><h2><span class="n">14</span>Keyboard shortcuts</h2>
+<table>
+ <tr><th>Shortcut</th><th>Where</th><th>Action</th></tr>
+ <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd></td><td>Anywhere</td><td>Command palette</td></tr>
+ <tr><td><kbd>/</kbd></td><td>Empty block</td><td>Choose a block type</td></tr>
+ <tr><td><kbd>Enter</kbd></td><td>Text block</td><td>New paragraph below</td></tr>
+ <tr><td><kbd>Shift</kbd> <kbd>Enter</kbd></td><td>Text block</td><td>Line break inside the block</td></tr>
+ <tr><td><kbd>Backspace</kbd></td><td>Empty block</td><td>Turn into text, then delete</td></tr>
+ <tr><td><kbd>Tab</kbd></td><td>Code and visual source</td><td>Indent two spaces</td></tr>
+ <tr><td><kbd>Enter</kbd> · <kbd>Shift</kbd> <kbd>Enter</kbd></td><td>✦ prompt bar</td><td>Modify · start New</td></tr>
+ <tr><td><kbd>Enter</kbd> · <kbd>Shift</kbd> <kbd>Enter</kbd></td><td>Ask box</td><td>Send · new line</td></tr>
+ <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Tab</kbd> <kbd>Esc</kbd></td><td>Palette</td><td>Move · complete · close</td></tr>
+ <tr><td><kbd>Esc</kbd></td><td>Menus, presenter</td><td>Close</td></tr>
+</table>
+</section>
+
+<!-- 15 -->
+<section id="account"><h2><span class="n">15</span>Account and security</h2>
+<ul>
+ <li>Passwords are stored as salted PBKDF2-SHA256 hashes, never in plain text.</li>
+ <li>You stay signed in for 30 days per browser. Use <b>Log out</b> in the account menu (your initial, top right) on shared computers.</li>
+ <li>After 6 failed sign-in attempts, that email is blocked from signing in for 5 minutes.</li>
+ <li>Uploaded files get random, unguessable addresses and are served so they cannot run as web pages.</li>
+ <li>HTML visuals and animations run in a sandbox with no access to your session or book.</li>
+</ul>
+</section>
+
+<!-- 16 -->
+<section id="trouble"><h2><span class="n">16</span>Troubleshooting</h2>
+<table>
+ <tr><th>You see</th><th>What to do</th></tr>
+ <tr><td>Red dot next to the book name</td><td>The live connection dropped. BASE reconnects by itself within a few seconds. Edits made while it is red may not reach the server, so wait for green before continuing.</td></tr>
+ <tr><td>"Read-only access"</td><td>You are a viewer in this book. Ask the owner to make you an editor.</td></tr>
+ <tr><td>"invalid invite code"</td><td>Check the six characters with the person who sent them. Codes are not case-sensitive.</td></tr>
+ <tr><td>"Made offline from your words"</td><td>No AI key is configured on the server, so you got a simple draft. See the note in section 7.</td></tr>
+ <tr><td>"… is over 25 MB"</td><td>Compress the file or share a link to it with a Link card instead.</td></tr>
+ <tr><td>"only text/code files can be AI-indexed"</td><td>Add the file to a page with Upload instead, or paste its text as a note source.</td></tr>
+ <tr><td>A visual shows a red error bar</td><td>Click <b>✦ Fix with AI</b>, or open Code view and correct it by hand.</td></tr>
+ <tr><td>"local folders: owner only (or disabled)"</td><td>Only the book owner can add local folders, and the administrator may have turned the feature off.</td></tr>
+ <tr><td>Signed out unexpectedly</td><td>Your 30-day session on this browser expired, or the browser's storage was cleared. Sign in again.</td></tr>
+</table>
+</section>
+
+<!-- 17 -->
+<section id="limits"><h2><span class="n">17</span>Known limits</h2>
+<ul>
+ <li><b>Last edit wins per block.</b> If two people type in the <i>same</i> block at the same moment, the later save wins. Editing different blocks at the same time is always safe.</li>
+ <li><b>No page history yet.</b> Deleted pages and blocks cannot be restored from inside BASE. Export important pages regularly, and see the backup advice in section 18.</li>
+ <li><b>PDF and Office contents are not indexed</b> for AI search, though they preview on pages.</li>
+</ul>
+</section>
+
+<!-- 18 -->
+<section id="admin"><h2><span class="n">18</span>Running BASE in production</h2>
+<p>This section is for whoever deploys and operates the server.</p>
+<h3>Requirements</h3>
+<ul>
+ <li><b>JDK 21 or newer.</b> BASE uses virtual threads and does not run on Java 17. It has no other dependencies.</li>
+ <li>A reverse proxy that terminates HTTPS (nginx, Caddy, Traefik or a cloud load balancer). BASE itself serves plain HTTP.</li>
+ <li>A persistent disk for the data folder.</li>
+</ul>
+<h3>Build and run</h3>
+<pre><code>javac -d out src/base/*.java
+java -cp out base.Server          # serves web/ and listens on PORT (default 8080)</code></pre>
+<p><code>./run.sh</code> does both steps. Run BASE from the project folder (it serves <code>web/</code> relative to where it starts, or from <code>WEB_DIR</code>) under a process manager such as systemd, Docker or a Windows service so it restarts automatically.</p>
+<h3>Configuration</h3>
+<table>
+ <tr><th>Variable</th><th>Purpose</th></tr>
+ <tr><td><code>PORT</code></td><td>HTTP and WebSocket port. Default <code>8080</code>.</td></tr>
+ <tr><td><code>TCP_PORT</code></td><td>Raw TCP port for the terminal client. Default <code>9091</code>. Firewall it off unless you need it.</td></tr>
+ <tr><td><code>DATA_DIR</code></td><td>Where users, books and uploads are stored. Default <code>data</code>.</td></tr>
+ <tr><td><code>WEB_DIR</code></td><td>Folder of static web files. Default <code>web</code>.</td></tr>
+ <tr><td><code>OPENROUTER_API_KEY</code></td><td>Turns on full AI through OpenRouter's free models. Can also be placed in a <code>.env</code> file in the start folder.</td></tr>
+ <tr><td><code>BASE_MODELS</code></td><td>Optional comma-separated list that overrides the model fallback chain.</td></tr>
+ <tr><td><code>COMPOSIO_API_KEY</code>, <code>COMPOSIO_USER_ID</code></td><td>Enables Composio app sources.</td></tr>
+ <tr><td><code>GITHUB_TOKEN</code></td><td>Server-wide token for private repos and higher GitHub rate limits.</td></tr>
+ <tr><td><code>BASE_ALLOW_LOCAL=0</code></td><td>Turns off local-folder sources. <b>Recommended for production.</b></td></tr>
+ <tr><td><code>CLERK_PUBLISHABLE_KEY</code>, <code>CLERK_ISSUER</code>, <code>CLERK_SECRET_KEY</code></td><td>Optional Clerk sign-in. Test it in staging first.</td></tr>
+ <tr><td><code>BASE_AUTH=open</code></td><td>Name-only guest login for development. <b>Never set this in production.</b></td></tr>
+</table>
+<h3>Reverse proxy</h3>
+<p>Forward both normal requests and the WebSocket upgrade on <code>/ws</code>, and allow uploads up to 25 MB. An nginx example:</p>
+<pre><code>location / {
+  proxy_pass http://127.0.0.1:8080;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+  proxy_set_header Host $host;
+  proxy_read_timeout 1h;
+  client_max_body_size 26m;
+}</code></pre>
+<h3>Backups</h3>
+<p>Everything lives in <code>DATA_DIR</code>: <code>store.json</code> (users, sessions, books, pages, sources) and the <code>uploads/</code> folder. BASE writes <code>store.json</code> atomically, so copying the folder while BASE is running is safe. Back it up at least daily and keep several days of copies, because there is no in-app page history.</p>
+<h3>Go-live checklist</h3>
+<ol class="steps">
+ <li>JDK 21+ installed. <code>java -version</code> confirms it.</li>
+ <li>HTTPS proxy in front, with WebSocket upgrade and a 26 MB body limit.</li>
+ <li><code>BASE_AUTH</code> unset, and <code>BASE_ALLOW_LOCAL=0</code> set.</li>
+ <li><code>TCP_PORT</code> blocked at the firewall if you do not use the terminal client.</li>
+ <li><code>OPENROUTER_API_KEY</code> set, and a test question in Ask returns a cited answer.</li>
+ <li><code>.env</code> and <code>data/</code> are excluded from source control. Both are already in <code>.gitignore</code>.</li>
+ <li>Daily backup of <code>DATA_DIR</code> scheduled, and one restore tested.</li>
+ <li>The process manager restarts BASE on crash and on reboot.</li>
+ <li>Share this manual with users: it is served at <code>/manual.html</code> and linked from the account menu.</li>
+</ol>
+</section>
+
+<p class="foot">BASE user manual · version 2 · December 2026</p>
+</article>
+</div>
+<script>
+// highlight the current section in the contents
+const links=[...document.querySelectorAll('.toc a')], map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } });},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.man section').forEach(s=>io.observe(s));
+</script>
+</body></html>

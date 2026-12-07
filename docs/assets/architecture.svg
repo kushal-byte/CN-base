@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Architecture: browsers connect to ServerSocket 8080, the terminal client to 9091. Each socket gets a virtual thread with a reader and a bounded writer queue. The hub broadcasts changes and the store saves them.">
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+    .lbl { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: #5B5F63; }
+    .flow { stroke-dasharray: 5 7; animation: dash 1s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24 } }
+    .q rect { animation: fill 3s ease-in-out infinite; }
+    .q rect:nth-child(2) { animation-delay: .25s } .q rect:nth-child(3) { animation-delay: .5s } .q rect:nth-child(4) { animation-delay: .75s }
+    @keyframes fill { 0%,100% { fill: #FFFFFF } 40%,60% { fill: #BFE3D6 } }
+    .hub { animation: hub 3s ease-in-out infinite; transform-origin: 970px 215px; }
+    @keyframes hub { 0%,30%,100% { transform: scale(1) } 38% { transform: scale(1.03) } }
+  </style>
+
+  <rect width="1200" height="470" rx="20" fill="#FAF8F4" stroke="#E3E0D8"/>
+  <text x="40" y="48" class="lbl">CLIENTS</text><text x="290" y="48" class="lbl">SERVER SOCKETS</text><text x="540" y="48" class="lbl">PER CONNECTION</text><text x="860" y="48" class="lbl">SHARED STATE</text>
+
+  <!-- clients -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="40" y="76" width="190" height="50" rx="25" fill="#E4EFEA"/><text x="135" y="107" fill="#12352C">Browser A</text>
+    <rect x="40" y="196" width="190" height="50" rx="25" fill="#E4EFEA"/><text x="135" y="227" fill="#12352C">Browser B</text>
+    <rect x="40" y="356" width="190" height="50" rx="25" fill="#FBEEDC"/><text x="135" y="387" fill="#B8741F">Terminal (BaseCli)</text>
+  </g>
+
+  <!-- server sockets -->
+  <rect x="290" y="70" width="200" height="190" rx="14" fill="#fff" stroke="#E3E0D8"/>
+  <text x="312" y="116" font-size="30" font-weight="700" fill="#1F6F5C" class="mono">:8080</text>
+  <text x="312" y="146" font-size="14" fill="#5B5F63">ServerSocket(8080, 256)</text>
+  <text x="312" y="176" font-size="14" fill="#5B5F63">HTTP · static files · upload</text>
+  <text x="312" y="200" font-size="14" fill="#5B5F63">→ 101 upgrade to WebSocket</text>
+  <text x="312" y="236" font-size="12" fill="#1F6F5C" class="mono">SHA-1(key+GUID)</text>
+  <rect x="290" y="320" width="200" height="110" rx="14" fill="#fff" stroke="#E3E0D8"/>
+  <text x="312" y="364" font-size="30" font-weight="700" fill="#B8741F" class="mono">:9091</text>
+  <text x="312" y="392" font-size="14" fill="#5B5F63">ServerSocket(9091, 128)</text>
+  <text x="312" y="414" font-size="14" fill="#5B5F63">one JSON object per line</text>
+
+  <!-- per connection -->
+  <rect x="540" y="70" width="270" height="360" rx="14" fill="#F3F1EC"/>
+  <text x="562" y="104" font-size="17" font-weight="700" fill="#16181A">Virtual thread per socket</text>
+  <text x="562" y="126" font-size="12" fill="#5B5F63" class="mono">accept() → Thread.ofVirtual()</text>
+  <rect x="562" y="146" width="226" height="56" rx="10" fill="#fff"/>
+  <text x="578" y="172" font-size="15" font-weight="700" fill="#16181A">Reader</text><text x="578" y="192" font-size="13" fill="#5B5F63">blocking read → parse → hub</text>
+  <rect x="562" y="214" width="226" height="110" rx="10" fill="#fff"/>
+  <text x="578" y="240" font-size="15" font-weight="700" fill="#16181A">Writer (QConn)</text><text x="578" y="260" font-size="13" fill="#5B5F63">bounded queue · 5,000 msgs</text>
+  <g class="q"><rect x="578" y="276" width="44" height="30" rx="5" stroke="#1F6F5C"/><rect x="628" y="276" width="44" height="30" rx="5" stroke="#1F6F5C"/><rect x="678" y="276" width="44" height="30" rx="5" stroke="#1F6F5C"/><rect x="728" y="276" width="44" height="30" rx="5" stroke="#1F6F5C"/></g>
+  <rect x="562" y="336" width="226" height="74" rx="10" fill="#FBEEDC"/>
+  <text x="578" y="362" font-size="15" font-weight="700" fill="#B8741F">Queue full?</text><text x="578" y="384" font-size="13" fill="#8A5A17">drop only that client —</text><text x="578" y="400" font-size="13" fill="#8A5A17">the rest never wait</text>
+
+  <!-- hub + store -->
+  <g class="hub"><rect x="860" y="70" width="300" height="230" rx="16" fill="#12352C"/>
+  <text x="884" y="118" font-size="32" font-weight="800" fill="#fff">Hub</text>
+  <text x="884" y="150" font-size="14" fill="#BFE3D6">transport-agnostic: sees sessions,</text>
+  <text x="884" y="170" font-size="14" fill="#BFE3D6">not sockets</text>
+  <text x="884" y="204" font-size="14" fill="#fff">✓ sign-in · roles · presence</text>
+  <text x="884" y="228" font-size="14" fill="#fff">✓ apply op → broadcast to book</text>
+  <text x="884" y="252" font-size="14" fill="#fff">✓ id → re request/response</text>
+  <text x="884" y="276" font-size="14" fill="#fff">✓ ping every 20 s</text></g>
+  <rect x="860" y="350" width="300" height="80" rx="14" fill="#fff" stroke="#E3E0D8"/>
+  <text x="884" y="384" font-size="17" font-weight="700" fill="#16181A" class="mono">store.json</text>
+  <text x="884" y="408" font-size="13" fill="#5B5F63">flushed ≤ 1 s · write temp → atomic rename</text>
+
+  <!-- static wires -->
+  <g fill="none" stroke-width="2">
+    <path d="M 230 101 H 290" stroke="#1F6F5C" class="flow"/><path d="M 230 221 H 290" stroke="#1F6F5C" class="flow"/><path d="M 230 381 H 290" stroke="#B8741F" class="flow"/>
+    <path d="M 490 165 H 540" stroke="#1F6F5C" class="flow"/><path d="M 490 375 H 540" stroke="#B8741F" class="flow"/>
+    <path d="M 810 200 H 860" stroke="#16181A" class="flow"/><path d="M 1010 300 V 350" stroke="#16181A" class="flow"/>
+  </g>
+
+  <!-- an edit from Browser A hops in along the wires, then the hub fans it out to Browser B and the terminal -->
+  <circle cy="101" r="7" fill="#1F6F5C"><animate attributeName="cx" values="230;290;290" keyTimes="0;0.1;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.1;0.101;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="165" r="7" fill="#1F6F5C"><animate attributeName="cx" values="490;490;540;540" keyTimes="0;0.12;0.22;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.12;0.121;0.22;0.221;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="200" r="7" fill="#1F6F5C"><animate attributeName="cx" values="810;810;860;860" keyTimes="0;0.24;0.34;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.241;0.34;0.341;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="200" r="7" fill="#B8741F"><animate attributeName="cx" values="860;860;810;810" keyTimes="0;0.42;0.52;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.421;0.52;0.521;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="165" r="7" fill="#B8741F"><animate attributeName="cx" values="540;540;490;490" keyTimes="0;0.54;0.64;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.541;0.64;0.641;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="375" r="7" fill="#B8741F"><animate attributeName="cx" values="540;540;490;490" keyTimes="0;0.54;0.64;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.541;0.64;0.641;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="221" r="7" fill="#B8741F"><animate attributeName="cx" values="290;290;230;230" keyTimes="0;0.66;0.76;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.661;0.76;0.761;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cy="381" r="7" fill="#B8741F"><animate attributeName="cx" values="290;290;230;230" keyTimes="0;0.66;0.76;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.661;0.76;0.761;1" dur="3s" repeatCount="indefinite"/></circle>
+</svg>

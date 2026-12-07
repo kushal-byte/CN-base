@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="BASE is a live team book: docs, slide decks, diagrams, animations and files, edited together in real time, with AI answers grounded in your own sources.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="BASE · Team Book">
+<meta property="og:description" content="Docs, decks, diagrams and knowledge, edited live by the whole team.">
+<title>BASE · Team Book</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f6f5c'/%3E%3Cpath d='M9 9.5h6.5a3 3 0 0 1 3 3V23a2.5 2.5 0 0 0-2.5-2.5H9zM23 9.5h-3a1.5 1.5 0 0 0-1.5 1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M18.5 12.5a3 3 0 0 1 3-3H23v11h-2.5a2 2 0 0 0-2 2' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.theme||"auto";document.documentElement.dataset.theme=t==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):t}catch(e){}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h6z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+ <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4a.8.8 0 0 0 1.2.7l9.8-6.2a.8.8 0 0 0 0-1.4L9.2 5.1a.8.8 0 0 0-1.2.7z"/></symbol>
+ <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 16v2.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7z"/><path d="M19 3v3m-1.5-1.5h3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-live" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 19a4 4 0 0 1 7 0"/></symbol>
+ <symbol id="i-cite" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></symbol>
+ <symbol id="i-deck" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="1.5"/><path d="M12 16v3m-4 1.5h8"/></symbol>
+</svg>
+
+<div id="login" class="login hidden">
+ <section class="brand" aria-label="About BASE">
+  <div class="logo big"><span class="mk"><svg class="i"><use href="#i-book"/></svg></span>BASE</div>
+  <div>
+   <h1>One book for <em>everything</em> your team knows.</h1>
+   <p>Write docs, build decks, sketch diagrams and drop in files on shared pages. Everyone edits live, and the AI answers from your own sources with citations.</p>
+   <ul class="feats">
+    <li><span class="fi"><svg class="i"><use href="#i-live"/></svg></span><span><b>Live by default</b>See who is editing which block, as they type.</span></li>
+    <li><span class="fi"><svg class="i"><use href="#i-cite"/></svg></span><span><b>Answers with receipts</b>Ask questions across pages, repos, links and connected apps.</span></li>
+    <li><span class="fi"><svg class="i"><use href="#i-deck"/></svg></span><span><b>Docs that present</b>Turn any page into slides, or export to PDF and PowerPoint.</span></li>
+   </ul>
+  </div>
+  <div class="foot">Self-hosted · your data stays on your server</div>
+ </section>
+ <form id="loginForm" novalidate>
+  <h2 id="aTitle">Welcome back</h2>
+  <p class="sub" id="aSub">Sign in to open your team books.</p>
+  <div class="seg" role="tablist"><button type="button" data-m="login" class="on" role="tab">Sign in</button><button type="button" data-m="register" role="tab">Create account</button></div>
+  <label class="f reg hidden" id="aNameL">Name<input id="aName" placeholder="Priya Raman" maxlength="40" autocomplete="name"></label>
+  <label class="f">Work email<input id="aEmail" type="email" placeholder="you@company.com" required autocomplete="email"></label>
+  <label class="f">Password<input id="aPass" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="current-password"></label>
+  <div id="aErr" class="err" role="alert"></div>
+  <button class="btn pri" type="submit" id="aGo">Sign in</button>
+  <div class="or hidden" id="aOr">or</div>
+  <button type="button" class="btn hidden" id="clerkBtn">Continue with Clerk</button>
+  <button type="button" class="btn ghost hidden" id="guestBtn">Dev guest login</button>
+ </form>
+</div>
+
+<div id="app" class="app hidden">
+ <header class="top">
+  <button id="btnSide" class="ic" aria-label="Open pages"><svg class="i"><use href="#i-menu"/></svg></button>
+  <button id="bookBtn" class="chip" aria-label="Switch book">Book</button>
+  <span id="conn" class="dot" title="Live connection" role="status" aria-label="Connection status"></span>
+  <div class="grow"></div>
+  <div id="avatars" class="avatars" aria-label="People here now"></div>
+  <span class="sep"></span>
+  <button id="btnTheme" class="ic" title="Theme" aria-label="Theme"><svg class="i"><use href="#i-theme"/></svg></button>
+  <button id="btnPresent" class="btn ghost" title="Present"><svg class="i"><use href="#i-play"/></svg><span class="hm">Present</span></button>
+  <button id="btnExport" class="btn ghost" title="Export"><svg class="i"><use href="#i-export"/></svg><span class="hm">Export</span></button>
+  <button id="btnDrawer" class="btn pri" title="Ask AI, sources and team"><svg class="i"><use href="#i-spark"/></svg><span class="hm">Ask AI</span></button>
+  <button id="btnMe" class="av me" title="Account" aria-label="Account">?</button>
+ </header>
+ <nav id="side" class="side" aria-label="Pages">
+  <div class="sidehead"><div class="logo"><span class="mk"><svg class="i"><use href="#i-book"/></svg></span>BASE</div></div>
+  <div class="searchwrap"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Search…" autocomplete="off" aria-label="Search pages and commands"><kbd>Ctrl K</kbd></div>
+  <div id="hits" class="hits hidden"></div>
+  <div class="navlabel">Pages</div>
+  <div id="pages" class="pages"></div>
+  <button id="btnNew" class="btn wide"><svg class="i"><use href="#i-plus"/></svg>New page</button>
+ </nav>
+ <main id="main" class="main" tabindex="-1"><article id="doc" class="doc"></article></main>
+ <aside id="drawer" class="drawer" aria-label="Assistant">
+  <nav class="tabs"><button data-tab="ask" class="on">Ask</button><button data-tab="src">Sources</button><button data-tab="team">Team</button><button id="closeDrawer" class="ic x" aria-label="Close panel"><svg class="i"><use href="#i-x"/></svg></button></nav>
+  <section id="tab-ask" class="tab">
+   <div id="chat" class="chat" aria-live="polite"></div>
+   <form id="askForm" class="askbar"><textarea id="askIn" rows="1" placeholder="Ask your book and sources…" aria-label="Question"></textarea>
+    <div class="row"><button class="btn pri" type="submit">Ask</button><button class="btn" type="button" id="btnWrite" title="AI writes a whole new page from your prompt">✦ Write page</button></div></form>
+  </section>
+  <section id="tab-src" class="tab hidden">
+   <div id="srcList" class="srclist"></div>
+   <div class="addsrc">
+    <label class="lbl" for="srcKind">Add a source</label>
+    <select id="srcKind"><option value="file">Files / notes</option><option value="link">Web link</option><option value="github">GitHub repo</option><option value="local">Local folder (server)</option><option value="composio">Composio app</option></select>
+    <div id="srcForm"></div>
+   </div>
+  </section>
+  <section id="tab-team" class="tab hidden"><div id="teamBox"></div></section>
+ </aside>
+ <div id="scrim" class="scrim"></div>
+</div>
+<div id="pres" class="pres hidden"></div>
+<div id="pal" class="pal hidden" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palbox"><input id="palIn" placeholder="Search pages, or type / for commands" autocomplete="off" spellcheck="false" aria-label="Command"><div id="palList" class="pallist" role="listbox"></div><div class="palhint">↑ ↓ navigate · Enter run · Tab complete · Esc close</div></div></div>
+<div id="menu" class="menu hidden" role="menu"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="diagram.js"></script><script src="app.js"></script><script src="export.js"></script><script src="live.js"></script>
+</body></html>
